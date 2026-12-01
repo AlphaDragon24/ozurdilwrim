@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Özür Dilerim</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: #0b0d12;
+      overflow-x: hidden;
+    }
+    .bg-photo {
+      position: fixed;
+      inset: -25px;
+      background-image: url('foto.jpg');
+      background-size: cover;
+      background-position: center 42%;
+      filter: blur(6px) brightness(0.58) contrast(1.05);
+      z-index: 0;
+      transform: scale(1.03);
+    }
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(10, 12, 18, 0.25) 0%, rgba(8, 10, 15, 0.72) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .glass-card {
+      background: rgba(15, 18, 26, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85);
+    }
+    .text-readable {
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    }
+    #noBtn {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.2s ease, top 0.2s ease;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 sm:p-6">
+
+  <div class="bg-photo"></div>
+  <div class="bg-vignette"></div>
+
+  <main id="mainCard" class="glass-card relative z-10 w-full max-w-xl rounded-3xl p-6 sm:p-9 text-white my-6 transition-all duration-500">
+    
+    <div id="apologyContent">
+      <div class="flex items-center justify-center mb-5">
+        <span class="px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-rose-500/20 text-rose-300 border border-rose-500/30">
+          Sana Bir Notum Var
+        </span>
+      </div>
+
+      <h1 class="text-xl sm:text-2xl font-bold text-center text-white mb-5 text-readable">
+        Öncelikle şunu diyim
+      </h1>
+
+      <div class="space-y-4 text-sm sm:text-[15.5px] leading-relaxed text-gray-100 text-readable font-normal">
+        <p>
+          Kisa surede taniyanilecegim nadide insanlardansin hem muhabbetin iyi hem mizah anlayisin guzel ha derdimi dinledin elinden geldigince yardimci olmaya çalıştın onun icin sonsuz teşekkürler.
+        </p>
+        <p>
+          İkinci olarak ya kral ben yalniz bi insanim sanaldada olsun he demisimdir sanalda tanidigim cok diye onlarin hepsi benden buyuk diye pekte siklemiyolardi beni yani onlarin bi derdi oldukca ben elimden geleni yaptim ha yalniz kalmayi seviyorum bi yandan da yalniz kalmaktan korkuyorum onun için arkadasim olani sahiplenme istegi vardi onun icin böyle davrandim.
+        </p>
+        <p>
+          Ayri olarak sunuda diyim srn beni ne kadar samimi gorduysen bende seni o kadar samimi gordum yaptığım sakalarida ciddiye almayacagini umarak yaptim son yaptigimi ciddiye almani hic beklemiyodum.
+        </p>
+        <p>
+          Dedigin herseyde sonuna kadar haklısın bende hataliyim ben ne kaybetsem hep yanlis bisey dedigimden oturu kaybettim.
+        </p>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-white/15 text-center">
+        <p class="text-lg sm:text-xl font-bold text-rose-300 mb-2 text-readable">
+          Uzun lafın kısası beni affedermisin?
+        </p>
+        <p id="dodgeHint" class="text-xs text-gray-300 h-4 mb-4 transition-opacity duration-300"></p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 relative min-h-[52px]">
+          <button id="yesBtn" onclick="acceptApology()"
+            class="px-7 py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-400 hover:to-pink-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-rose-500/30 active:scale-95 transition-all cursor-pointer">
+            Evet, affettim ❤️
+          </button>
+
+          <button id="noBtn"
+            class="px-6 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-gray-200 font-medium text-sm sm:text-base cursor-pointer select-none">
+            Hayır
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="forgivenContent" class="hidden text-center py-6 space-y-4">
+      <div class="text-5xl mb-2">🤍</div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white text-readable">
+        İyi ki varsın!
+      </h2>
+      <p class="text-gray-200 text-sm sm:text-base max-w-md mx-auto leading-relaxed text-readable">
+        Anlayışın ve samimiyetin için gerçekten çok teşekkür ederim. Bir daha kırıcı hiçbir şaka olmayacağına söz!
+      </p>
+      <div class="pt-4">
+        <span class="inline-block px-4 py-2 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-medium">
+          Barışıldı ✨
+        </span>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const dodgeHint = document.getElementById('dodgeHint');
+    let dodgeCount = 0;
+    let yesScale = 1;
+
+    const messages = [
+      "Emin misin? Bir daha düşün...",
+      "O buton biraz bozuk galiba 👀",
+      "Kral yapma etme, affet işte 🙏",
+      "Bak 'Evet' butonu daha güzel parlıyor!",
+      "Kaçacak yer kalmadı, affettin sayıyorum 😄"
+    ];
+
+    function moveButton(e) {
+      if (e) e.preventDefault();
+      dodgeCount++;
+
+      const msgIndex = Math.min(dodgeCount - 1, messages.length - 1);
+      dodgeHint.textContent = messages[msgIndex];
+
+      yesScale = Math.min(yesScale + 0.08, 1.45);
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = window.innerWidth - btnRect.width - 24;
+      const maxY = window.innerHeight - btnRect.height - 24;
+
+      const randomX = Math.max(16, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(16, Math.floor(Math.random() * maxY));
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+      noBtn.style.zIndex = '50';
+    }
+
+    noBtn.addEventListener('mouseover', moveButton);
+    noBtn.addEventListener('touchstart', moveButton, { passive: false });
+    noBtn.addEventListener('click', moveButton);
+
+    function acceptApology() {
+      document.getElementById('apologyContent').classList.add('hidden');
+      document.getElementById('forgivenContent').classList.remove('hidden');
+      noBtn.style.display = 'none';
+
+      confetti({
+        particleCount: 110,
+        spread: 75,
+        origin: { y: 0.6 }
+      });
+    }
+  </script>
+</body>
+</html>
